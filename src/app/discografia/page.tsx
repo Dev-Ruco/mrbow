@@ -38,7 +38,6 @@ const videoclipes = [
   { id: "E8ygAuWBQJ4", number: "01", title: "Não Há Volta" },
   { id: "gUj6XUuaNfw", number: "02", title: "I'll Be Waiting" },
   { id: "_crVajIlmYk", number: "03", title: "Moçambique Anima", artist: "Mr. Bow feat. Awilo Longomba" },
-  { id: "1vr_ZwnxCgg", number: "04", title: "Safadinha", artist: "Mr. Bow feat. Ziqo" },
 ];
 
 export default function DiscografiaPage() {
@@ -123,7 +122,7 @@ export default function DiscografiaPage() {
             <p>Os videoclipes de Mr. Bow, com acesso às gravações originais no YouTube.</p>
           </div>
           <div className="archive-video-grid">
-            {videoclipes.map(video => (
+            {videoclipes.slice(0, 3).map(video => (
               <article className="archive-video" key={video.id}>
                 <a href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener noreferrer" aria-label={`Ver ${video.title} no YouTube`}>
                   <img src={`/api/video-thumbnail/${video.id}`} alt={`Miniatura de ${video.title}`} loading="lazy"/>
