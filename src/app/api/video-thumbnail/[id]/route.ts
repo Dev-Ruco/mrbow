@@ -8,6 +8,7 @@ import { NextResponse } from "next/server";
  * Permite apenas os vídeos que já constam do arquivo do site.
  */
 const ALLOWED_VIDEO_IDS = new Set([
+ "E8ygAuWBQJ4",
  "gUj6XUuaNfw",
  "_crVajIlmYk",
  "1vr_ZwnxCgg",
