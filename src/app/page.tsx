@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowDown, ArrowUpRight, ChevronLeft, ChevronRight, Disc3, Instagram, Menu, Pause, Play, Volume2, X, Youtube } from "lucide-react";
-import { musicLinks, upcomingShows } from "@/lib/content";
+import { musicLinks } from "@/lib/content";
 import { mediaAppearances } from "@/lib/media";
 import { useLocale } from "./components/LocaleProvider";
 import SiteHeader from "./components/SiteHeader";
@@ -13,7 +13,7 @@ const heroSlides = [
 ] as const;
 const crowd = "/images/setion%203.jpg";
 const liveSlides = [
- {image:"/images/setion%203.jpg",eyebrow:"DOS GRANDES PALCOS ÀS MULTIDÕES",headline:"O PALCO",accent:"É NOSSO.",description:"A energia dos grandes concertos. A música que aproxima milhares de pessoas e transforma cada espectáculo numa memória inesquecível.",cta:"VER PRÓXIMOS ESPECTÁCULOS",href:"#agenda",position:"center center"},
+ {image:"/images/setion%203.jpg",eyebrow:"DOS GRANDES PALCOS ÀS MULTIDÕES",headline:"O PALCO",accent:"É NOSSO.",description:"A energia dos grandes concertos. A música que aproxima milhares de pessoas e transforma cada espectáculo numa memória inesquecível.",cta:"VER PRÓXIMOS ESPECTÁCULOS",href:"/espectaculos#agenda-oficial",position:"center center"},
  {image:"/images/Golden%20Wedding%20Serenade_Easy-Resize.com.jpg",eyebrow:"O AMOR TAMBÉM TEM BANDA SONORA",headline:"MOMENTOS",accent:"PARA SEMPRE.",description:"Há momentos que merecem ser vividos com emoção. Mr. Bow dá voz aos casamentos e às celebrações que ficam para sempre.",cta:"CONTRATAR PARA CASAMENTO",href:"#booking",position:"center center"}
 ] as const;
 
@@ -465,12 +465,7 @@ export default function Home(){
     <span className="cinema-corner">{String(liveSlide+1).padStart(2,"0")} / {String(liveSlides.length).padStart(2,"0")} — MB / LIVE</span>
    </section>
 
-   <section className="agenda section-shell" id="agenda">
-    <div className="section-index"><span>03 / NEXT DATES</span><span>ENCONTRE-NOS AO VIVO</span></div>
-    <Reveal><div className="agenda-head"><h2>PRÓXIMOS<br/><em>ENCONTROS.</em></h2><p>O próximo momento inesquecível pode estar mais perto do que imagina.</p></div></Reveal>
-    {upcomingShows.length? <div className="dates">{upcomingShows.map(s=><div className="date-row" key={s.date+s.city}><strong>{s.date} <small>{s.month}</small></strong><span>{s.city}<small>{s.venue}</small></span>{s.ticketUrl?<a href={s.ticketUrl} target="_blank" rel="noopener noreferrer">BILHETES <ArrowUpRight size={20}/></a>:<span>INFORMAÇÕES</span>}</div>)}</div>:
-    <Reveal><div className="agenda-empty"><span className="asterisk">✳</span><div><strong>NOVAS DATAS<br/>A CAMINHO.</strong><p>Consulte esta área para conhecer os próximos espectáculos oficialmente confirmados.</p></div><a className="agenda-booking-cta" href="#booking" aria-label="Solicitar contratação para um espectáculo">PEDIR CONTRATAÇÃO <ArrowUpRight size={25}/></a></div></Reveal>}
-   </section>
+
 
    <section className="booking section-shell booking-photo" id="booking">
     <div className="booking-photo-backdrop" aria-hidden="true"/>
