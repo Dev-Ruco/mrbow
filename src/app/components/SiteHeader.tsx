@@ -36,7 +36,7 @@ export default function SiteHeader({
   const homeHref = home ? "#inicio" : "/";
   const awardsHref = home ? "#premios" : "/#premios";
   const interviewsHref = home ? "#entrevistas" : "/#entrevistas";
-  const eventsHref = home ? "#agenda" : "/#agenda";
+  const eventsHref = "/espectaculos#agenda-oficial";
   const bookingHref = home ? "#booking" : "/#booking";
 
   const mobileLinks = [
