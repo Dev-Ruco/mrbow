@@ -494,7 +494,7 @@ export default function Home(){
       <p>{locale==="en"?"Throughout his career, Mr. Bow has served as a brand ambassador for a range of companies, representing brands past and present through partnerships and campaigns.":locale==="ts"?"Eka riendzo ra yena ra vuyimbeleri, Mr. Bow u yimelerile naswona wa ha yimela mavito ya mabindzu yo hambana-hambana, hi ntirhisano ni matshalatshala yo ma tlakusa.":"Ao longo da sua carreira, Mr. Bow tem representado diversas marcas como embaixador, através de parcerias e campanhas que fazem parte do seu percurso, passado e presente."}</p>
      </div>
      <div className="brand-partnerships-carousel" data-paused={brandsPaused?"true":"false"}>
-      <div className="brand-partnerships-window">
+      <div className="brand-partnerships-window" onPointerUp={event=>{if(event.pointerType==="touch"&& !window.matchMedia("(prefers-reduced-motion: reduce)").matches)setBrandsPaused(v=>!v);}}>
        <div className="brand-partnerships-track">
         {[0,1].map(copy=><ul key={copy} className="brand-partnerships-row" aria-hidden={copy===1?true:undefined}>
          {[
@@ -508,7 +508,8 @@ export default function Home(){
           {name:"betPawa",file:"betpawa.webp"},
           {name:"Cartrack",file:"cartrack.webp"}
          ].map(brand=><li key={brand.file} className="brand-partnerships-logo">
-          <Image src={"/images/"+brand.file} alt={copy===0?brand.name:""} width={640} height={480} sizes="(max-width: 640px) 43vw, 210px" loading="lazy" unoptimized/>
+          <span className="brand-partnerships-fallback" aria-hidden="true">{brand.name}</span>
+          <Image src={"/images/"+brand.file} alt={copy===0?brand.name:""} width={640} height={480} sizes="(max-width: 640px) 43vw, 220px" loading="eager" unoptimized onLoad={event=>event.currentTarget.classList.add("is-loaded")}/>
          </li>)}
         </ul>)}
        </div>
@@ -533,14 +534,16 @@ export default function Home(){
      .brand-partnerships-window{overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent)}
      .brand-partnerships-track{display:flex;width:max-content;animation:brandPartnershipsMarquee 38s linear infinite;will-change:transform}
      .brand-partnerships-row{display:flex;flex-shrink:0;gap:var(--brand-gap);padding:0 var(--brand-gap) 0 0;margin:0;list-style:none}
-     .brand-partnerships-logo{flex:0 0 var(--brand-width);width:var(--brand-width);background:#fff;display:grid;place-items:center;aspect-ratio:4/3;overflow:hidden;border-radius:6px}
-     .brand-partnerships-logo img{width:100%;height:100%;object-fit:contain;display:block}
+     .brand-partnerships-logo{flex:0 0 var(--brand-width);width:var(--brand-width);position:relative;background:#fff;display:grid;place-items:center;aspect-ratio:4/3;overflow:hidden;border-radius:6px}
+     .brand-partnerships-fallback{padding:12px;text-align:center;color:#181818;font-weight:700;font-size:clamp(12px,1.4vw,17px)}
+     .brand-partnerships-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;opacity:0;background:#fff}
+     .brand-partnerships-logo img.is-loaded{opacity:1}
      @keyframes brandPartnershipsMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
      .brand-partnerships-carousel[data-paused="true"] .brand-partnerships-track{animation-play-state:paused}
      @media(hover:hover){.brand-partnerships-window:hover .brand-partnerships-track{animation-play-state:paused}}
-     .brand-partnerships-controls{display:flex;justify-content:center;margin-top:18px}
-     .brand-partnerships-toggle{display:inline-flex;align-items:center;gap:8px;background:transparent;color:#c9c5c3;border:1px solid #666;padding:8px 13px;border-radius:3px;cursor:pointer;font-size:10px;font-weight:700;letter-spacing:.12em}
-     .brand-partnerships-toggle:focus-visible{outline:2px solid #d85068;outline-offset:4px}
+     .brand-partnerships-controls{position:relative;height:0;display:flex;justify-content:center}
+     .brand-partnerships-toggle{position:absolute;top:4px;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;background:transparent;color:#c9c5c3;border:1px solid #666;padding:8px 13px;border-radius:3px;cursor:pointer;font-size:10px;font-weight:700;letter-spacing:.12em}
+     .brand-partnerships-toggle:focus-visible{clip-path:none;width:auto;height:auto;z-index:2;outline:2px solid #d85068;outline-offset:4px}
      @media(max-width:640px){.brand-partnerships-carousel{--brand-gap:9px;--brand-width:clamp(135px,43vw,190px)}.brand-partnerships-heading{margin-bottom:25px}.brand-partnerships-track{animation-duration:32s}.brand-partnerships-window{mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent)}}
      @media(prefers-reduced-motion:reduce){.brand-partnerships-track{animation:none;transform:none;will-change:auto}.brand-partnerships-row[aria-hidden="true"]{display:none}.brand-partnerships-window{overflow-x:auto;mask-image:none;padding-inline:5vw}.brand-partnerships-controls{display:none}}
     `}</style>
