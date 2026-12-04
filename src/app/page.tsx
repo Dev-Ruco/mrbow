@@ -484,6 +484,43 @@ export default function Home(){
      </Reveal>
     </div>
    </section>
+
+   <section className="brand-partnerships section-shell" id="parcerias" aria-labelledby="brand-partnerships-title" data-no-translate>
+    <div className="brand-partnerships-inner">
+     <div className="brand-partnerships-heading">
+      <span className="brand-partnerships-kicker">{locale==="en"?"BEYOND MUSIC":locale==="ts"?"EHANDLE KA VUYIMBELERI":"PARA ALÉM DA MÚSICA"}</span>
+      <h2 id="brand-partnerships-title">{locale==="en"?"BRANDS & PARTNERSHIPS":locale==="ts"?"MAVITO YA MABINDZU NI NTIRHISANO":"MARCAS E PARCERIAS"}<span>.</span></h2>
+      <p>{locale==="en"?"Throughout his career, Mr. Bow has served as a brand ambassador for a range of companies, representing brands past and present through partnerships and campaigns.":locale==="ts"?"Eka riendzo ra yena ra vuyimbeleri, Mr. Bow u yimelerile naswona wa ha yimela mavito ya mabindzu yo hambana-hambana, hi ntirhisano ni matshalatshala yo ma tlakusa.":"Ao longo da sua carreira, Mr. Bow tem representado diversas marcas como embaixador, através de parcerias e campanhas que fazem parte do seu percurso, passado e presente."}</p>
+     </div>
+     <ul className="brand-partnerships-grid">
+      {[
+       {name:"2M — Mac-Mahon",file:"2m.webp"},
+       {name:"Vodacom",file:"vodacom.webp"},
+       {name:"TMT",file:"tmt.webp"},
+       {name:"Nostra",file:"nostra.webp"},
+       {name:"Electricidade de Moçambique",file:"edm.webp"},
+       {name:"Índico Seguros",file:"indico-seguros.webp"},
+       {name:"ETM",file:"etm.webp"},
+       {name:"betPawa",file:"betpawa.webp"}
+      ].map(brand=><li key={brand.file} className="brand-partnerships-logo">
+       <Image src={"/images/"+brand.file} alt={brand.name} width={640} height={480} sizes="(max-width: 640px) 42vw, (max-width: 1100px) 22vw, 245px" loading="lazy" unoptimized/>
+      </li>)}
+     </ul>
+    </div>
+    <style>{`
+     .brand-partnerships.section-shell{background:#101012;color:var(--ivory);padding:clamp(64px,8vw,112px) 5vw;border-top:1px solid rgba(255,255,255,.14)}
+     .brand-partnerships-inner{max-width:1100px;margin:0 auto}
+     .brand-partnerships-heading{text-align:center;margin:0 auto 38px;max-width:760px}
+     .brand-partnerships-kicker{display:block;font-size:10px;font-weight:700;letter-spacing:.22em;color:#d85068;margin-bottom:14px}
+     .brand-partnerships-heading h2{font:800 clamp(40px,6vw,84px)/.95 var(--font-barlow-condensed),sans-serif;letter-spacing:-.035em;margin:0}
+     .brand-partnerships-heading h2 span{color:#d85068}
+     .brand-partnerships-heading p{font-size:clamp(15px,1.5vw,18px);line-height:1.65;color:#c9c5c3;margin:20px auto 0;max-width:640px}
+     .brand-partnerships-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:0}
+     .brand-partnerships-logo{background:#fff;display:grid;place-items:center;aspect-ratio:4/3;min-width:0;overflow:hidden;border-radius:3px}
+     .brand-partnerships-logo img{width:100%;height:100%;object-fit:contain;display:block}
+     @media(max-width:640px){.brand-partnerships-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.brand-partnerships-heading{margin-bottom:25px}}
+    `}</style>
+   </section>
   </main>
   <footer className="footer"><div className="footer-upper"><a className="brand" href="#inicio">MR. <span>BOW</span><b>®</b></a><div className="footer-networks"><a href={musicLinks[0].href} target="_blank" rel="noopener noreferrer" aria-label="YouTube"><Youtube/></a><a href="https://www.instagram.com/mrbowofficial/" target="_blank" rel="noopener noreferrer" aria-label="Instagram oficial de Mr. Bow"><Instagram/></a></div></div><div className="footer-lower"><span>© {new Date().getFullYear()} MR. BOW. TODOS OS DIREITOS RESERVADOS.</span><span>MADE IN MOZAMBIQUE. FELT EVERYWHERE.</span><nav className="footer-legal-nav" aria-label="Páginas do artista e informações legais"><a href="/historia">HISTÓRIA</a><a href="/discografia">DISCOGRAFIA</a><a href="/discografia#videoclipes">VÍDEOS</a><a href="/espectaculos">ESPECTÁCULOS</a><a href="/privacidade">PRIVACIDADE</a><a href="/cookies">COOKIES</a><a href="/termos">TERMOS</a><button type="button" onClick={()=>window.dispatchEvent(new Event("mrbow:open-cookie-settings"))}>PREFERÊNCIAS DE COOKIES</button></nav><a href="#inicio">VOLTAR AO TOPO ↑</a></div></footer>
  </>;
