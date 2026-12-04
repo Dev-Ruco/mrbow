@@ -31,6 +31,7 @@ function Reveal({children,className="",delay=0}:{children:React.ReactNode;classN
 }
 export default function Home(){
  const {locale}=useLocale();
+ const [brandsPaused,setBrandsPaused]=useState(false);
  const bookingMessage=locale==="en"
   ?"Hello, I would like information about booking Mr. Bow for an event."
   :locale==="ts"
@@ -492,33 +493,56 @@ export default function Home(){
       <h2 id="brand-partnerships-title">{locale==="en"?"BRANDS & PARTNERSHIPS":locale==="ts"?"MAVITO YA MABINDZU NI NTIRHISANO":"MARCAS E PARCERIAS"}<span>.</span></h2>
       <p>{locale==="en"?"Throughout his career, Mr. Bow has served as a brand ambassador for a range of companies, representing brands past and present through partnerships and campaigns.":locale==="ts"?"Eka riendzo ra yena ra vuyimbeleri, Mr. Bow u yimelerile naswona wa ha yimela mavito ya mabindzu yo hambana-hambana, hi ntirhisano ni matshalatshala yo ma tlakusa.":"Ao longo da sua carreira, Mr. Bow tem representado diversas marcas como embaixador, através de parcerias e campanhas que fazem parte do seu percurso, passado e presente."}</p>
      </div>
-     <ul className="brand-partnerships-grid">
-      {[
-       {name:"2M — Mac-Mahon",file:"2m.webp"},
-       {name:"Vodacom",file:"vodacom.webp"},
-       {name:"TMT",file:"tmt.webp"},
-       {name:"Nostra",file:"nostra.webp"},
-       {name:"Electricidade de Moçambique",file:"edm.webp"},
-       {name:"Índico Seguros",file:"indico-seguros.webp"},
-       {name:"ETM",file:"etm.webp"},
-       {name:"betPawa",file:"betpawa.webp"}
-      ].map(brand=><li key={brand.file} className="brand-partnerships-logo">
-       <Image src={"/images/"+brand.file} alt={brand.name} width={640} height={480} sizes="(max-width: 640px) 42vw, (max-width: 1100px) 22vw, 245px" loading="lazy" unoptimized/>
-      </li>)}
-     </ul>
+     <div className="brand-partnerships-carousel" data-paused={brandsPaused?"true":"false"}>
+      <div className="brand-partnerships-window">
+       <div className="brand-partnerships-track">
+        {[0,1].map(copy=><ul key={copy} className="brand-partnerships-row" aria-hidden={copy===1?true:undefined}>
+         {[
+          {name:"2M — Mac-Mahon",file:"2m.webp"},
+          {name:"Vodacom",file:"vodacom.webp"},
+          {name:"TMT",file:"tmt.webp"},
+          {name:"Nostra",file:"nostra.webp"},
+          {name:"Electricidade de Moçambique",file:"edm.webp"},
+          {name:"Índico Seguros",file:"indico-seguros.webp"},
+          {name:"ETM",file:"etm.webp"},
+          {name:"betPawa",file:"betpawa.webp"},
+          {name:"Cartrack",file:"cartrack.webp"}
+         ].map(brand=><li key={brand.file} className="brand-partnerships-logo">
+          <Image src={"/images/"+brand.file} alt={copy===0?brand.name:""} width={640} height={480} sizes="(max-width: 640px) 43vw, 210px" loading="lazy" unoptimized/>
+         </li>)}
+        </ul>)}
+       </div>
+      </div>
+      <div className="brand-partnerships-controls">
+       <button type="button" className="brand-partnerships-toggle" onClick={()=>setBrandsPaused(v=>!v)} aria-label={brandsPaused?(locale==="en"?"Resume logo carousel":locale==="ts"?"Yisa mahlweni":"Retomar carrossel"):(locale==="en"?"Pause logo carousel":locale==="ts"?"Yimisa":"Pausar carrossel")}>
+        {brandsPaused?<Play size={15} aria-hidden="true"/>:<Pause size={15} aria-hidden="true"/>}
+        <span>{brandsPaused?(locale==="en"?"RESUME":locale==="ts"?"YISA MAHLWENI":"RETOMAR"):(locale==="en"?"PAUSE":locale==="ts"?"YIMISA":"PAUSAR")}</span>
+       </button>
+      </div>
+     </div>
     </div>
     <style>{`
-     .brand-partnerships.section-shell{background:#101012;color:var(--ivory);padding:clamp(64px,8vw,112px) 5vw;border-top:1px solid rgba(255,255,255,.14)}
-     .brand-partnerships-inner{max-width:1100px;margin:0 auto}
-     .brand-partnerships-heading{text-align:center;margin:0 auto 38px;max-width:760px}
+     .brand-partnerships.section-shell{background:#101012;color:var(--ivory);padding:clamp(64px,8vw,112px) 0;border-top:1px solid rgba(255,255,255,.14);overflow:hidden}
+     .brand-partnerships-inner{max-width:1600px;margin:0 auto}
+     .brand-partnerships-heading{text-align:center;margin:0 auto 38px;max-width:760px;padding:0 5vw}
      .brand-partnerships-kicker{display:block;font-size:10px;font-weight:700;letter-spacing:.22em;color:#d85068;margin-bottom:14px}
      .brand-partnerships-heading h2{font:800 clamp(40px,6vw,84px)/.95 var(--font-barlow-condensed),sans-serif;letter-spacing:-.035em;margin:0}
      .brand-partnerships-heading h2 span{color:#d85068}
      .brand-partnerships-heading p{font-size:clamp(15px,1.5vw,18px);line-height:1.65;color:#c9c5c3;margin:20px auto 0;max-width:640px}
-     .brand-partnerships-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:0}
-     .brand-partnerships-logo{background:#fff;display:grid;place-items:center;aspect-ratio:4/3;min-width:0;overflow:hidden;border-radius:3px}
+     .brand-partnerships-carousel{--brand-gap:14px;--brand-width:clamp(170px,18vw,220px)}
+     .brand-partnerships-window{overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent)}
+     .brand-partnerships-track{display:flex;width:max-content;animation:brandPartnershipsMarquee 38s linear infinite;will-change:transform}
+     .brand-partnerships-row{display:flex;flex-shrink:0;gap:var(--brand-gap);padding:0 var(--brand-gap) 0 0;margin:0;list-style:none}
+     .brand-partnerships-logo{flex:0 0 var(--brand-width);width:var(--brand-width);background:#fff;display:grid;place-items:center;aspect-ratio:4/3;overflow:hidden;border-radius:6px}
      .brand-partnerships-logo img{width:100%;height:100%;object-fit:contain;display:block}
-     @media(max-width:640px){.brand-partnerships-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.brand-partnerships-heading{margin-bottom:25px}}
+     @keyframes brandPartnershipsMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+     .brand-partnerships-carousel[data-paused="true"] .brand-partnerships-track{animation-play-state:paused}
+     @media(hover:hover){.brand-partnerships-window:hover .brand-partnerships-track{animation-play-state:paused}}
+     .brand-partnerships-controls{display:flex;justify-content:center;margin-top:18px}
+     .brand-partnerships-toggle{display:inline-flex;align-items:center;gap:8px;background:transparent;color:#c9c5c3;border:1px solid #666;padding:8px 13px;border-radius:3px;cursor:pointer;font-size:10px;font-weight:700;letter-spacing:.12em}
+     .brand-partnerships-toggle:focus-visible{outline:2px solid #d85068;outline-offset:4px}
+     @media(max-width:640px){.brand-partnerships-carousel{--brand-gap:9px;--brand-width:clamp(135px,43vw,190px)}.brand-partnerships-heading{margin-bottom:25px}.brand-partnerships-track{animation-duration:32s}.brand-partnerships-window{mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent)}}
+     @media(prefers-reduced-motion:reduce){.brand-partnerships-track{animation:none;transform:none;will-change:auto}.brand-partnerships-row[aria-hidden="true"]{display:none}.brand-partnerships-window{overflow-x:auto;mask-image:none;padding-inline:5vw}.brand-partnerships-controls{display:none}}
     `}</style>
    </section>
   </main>
